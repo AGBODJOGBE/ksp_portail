@@ -5,9 +5,9 @@ import type { HomeContent } from '@/features/home/content';
 import { frenchSpacing } from '@/lib/typography';
 
 /**
- * Premier écran (v3, F-020) : grande photo pleine largeur assombrie, sélecteur en pilule « Rechercher |
+ * Recherche des services (v3, F-020 ; sous l'animation depuis F-022) : grande photo pleine largeur assombrie, sélecteur en pilule « Rechercher |
  * Être guidé », titre blanc centré, puis la grande recherche translucide. Le texte s'affiche aussitôt
- * (aucune animation) ; la photo est chargée en priorité.
+ * (aucune animation) ; la photo est chargée à l'approche.
  */
 export function HomeHero({
   content,
@@ -18,6 +18,7 @@ export function HomeHero({
 }) {
   return (
     <section
+      id="accueil-recherche"
       aria-labelledby="accueil-titre"
       className="relative isolate z-20 flex min-h-[30rem] items-center py-16 sm:min-h-[34rem] lg:min-h-[36rem]"
     >
@@ -27,7 +28,6 @@ export function HomeHero({
           alt={content.image.alt}
           width={content.image.width}
           height={content.image.height}
-          priority
           // Fichier déjà optimisé (WebP, 145 Ko) : servi tel quel, sans passer par l'optimiseur.
           unoptimized
           sizes="100vw"
@@ -55,12 +55,12 @@ export function HomeHero({
             {content.guidedMode}
           </Link>
         </div>
-        <h1
+        <h2
           id="accueil-titre"
           className="font-display text-h1 mx-auto mt-8 max-w-3xl font-bold text-white sm:mt-10"
         >
           {frenchSpacing(content.title)}
-        </h1>
+        </h2>
         <div className="mt-8 sm:mt-10">
           <ServiceSearchBox
             entries={services}

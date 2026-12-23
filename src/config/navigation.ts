@@ -13,6 +13,7 @@ export const contactSubjects = {
   nettoyage: 'Nettoyage et assainissement',
   'nettoyage-devis': 'Nettoyage et assainissement — demande de devis',
   'immobilier-rendez-vous': 'Immobilier clés en main — rendez-vous',
+  'gestion-locative': 'Gestion locative — confier un logement',
   livraison: 'Livraison et courses',
   'impression-devis': 'Impression — devis sur mesure',
   'marketplace-vendeur': 'Marketplace — devenir vendeur',

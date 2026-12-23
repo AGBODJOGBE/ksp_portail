@@ -1,0 +1,577 @@
+/*
+ * Animation de l'accueil (F-022). Tout est limité à `.film` : rien ne déborde sur le reste du site.
+ * `--u` vaut 1 % de la hauteur visible sous l'en-tête. Les bleus, verts et or vifs sont propres à cette scène ;
+ * l'encre et le vert des boutons du site restent ceux de la charte (F-017).
+ */
+.film {
+  --ink: var(--color-brand-900);
+  --blue: #1746b0;
+  --gold: #f0b420;
+  --film-top: var(--header-h);
+  --u: calc((100svh - var(--film-top)) / 100);
+  color: var(--ink);
+  font:
+    17px/1.55 var(--font-ksp-film),
+    Arial,
+    sans-serif;
+  h1,
+  h2,
+  h3,
+  .up {
+    font-stretch: 125%;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    font-stretch: 112%;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background 0.2s;
+  }
+  .btn:hover {
+    background: var(--blue);
+  }
+  .skip {
+    position: fixed;
+    left: 12px;
+    top: -80px;
+    z-index: 20;
+  }
+  .skip:focus {
+    top: 12px;
+  }
+  input[type='range'] {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    accent-color: currentColor;
+    cursor: pointer;
+  }
+  .seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .seg legend {
+    padding: 0 0 6px;
+    font-weight: 600;
+  }
+  .seg label {
+    position: relative;
+    cursor: pointer;
+  }
+  .seg input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+  }
+  .seg span {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 4px;
+    background: rgba(15, 40, 80, 0.09);
+    font-weight: 600;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .seg input:checked + span {
+    background: var(--ink);
+    color: #fff;
+  }
+  .seg input:focus-visible + span {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .big {
+    font-size: clamp(38px, min(6vw, calc(10 * var(--u))), 84px);
+    font-weight: 900;
+    font-stretch: 118%;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  & {
+    position: relative;
+    height: 1500svh;
+  }
+  & > i {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+  }
+  .stage {
+    position: sticky;
+    top: var(--film-top);
+    height: calc(100 * var(--u));
+    overflow: clip;
+    background: #f4f6fa;
+  }
+  .stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.7s;
+  }
+  &.ready .stage canvas {
+    opacity: 1;
+  }
+  .load {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#7db4ee, #f6dfc4);
+    transition: opacity 0.6s;
+  }
+  &.ready .load {
+    opacity: 0;
+  }
+  .film-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .say {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    bottom: 0;
+    width: min(660px, 94vw);
+    padding: clamp(26px, calc(4.6 * var(--u)), 48px) clamp(80px, calc(14 * var(--u)), 130px)
+      clamp(26px, calc(5 * var(--u)), 52px) max(24px, (100vw - 1500px)/2);
+    background: #fff;
+    clip-path: polygon(0 0, calc(100% - calc(12 * var(--u))) 0, 100% 100%, 0 100%);
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+    visibility: hidden;
+    transform: translateX(-102%);
+    transition:
+      transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0s 0.75s;
+  }
+  .say.on {
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s, 0s;
+  }
+  .say strong {
+    font-size: clamp(23px, 2.3vw, 36px);
+    line-height: 1.05;
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+  .say > *,
+  .pan > * {
+    clip-path: inset(0 -9px 100% -9px);
+    transform: translateY(26px);
+    transition:
+      clip-path 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .on > * {
+    clip-path: inset(-9px -60vw -9px -9px);
+    transform: none;
+  }
+  .on > :nth-child(1) {
+    transition-delay: 0.22s;
+  }
+  .on > :nth-child(2) {
+    transition-delay: 0.32s;
+  }
+  .on > :nth-child(3) {
+    transition-delay: 0.42s;
+  }
+  .on > :nth-child(4) {
+    transition-delay: 0.52s;
+  }
+  [data-film='s0'] {
+    width: min(1080px, 97vw);
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 10px 40px;
+    padding-block: clamp(20px, calc(3.6 * var(--u)), 38px);
+  }
+  [data-film='s0'] h1 {
+    grid-row: span 2;
+  }
+  [data-film='s0'] p {
+    max-width: 25ch;
+  }
+  @media (max-width: 820px) {
+    [data-film='s0'] {
+      grid-template-columns: 1fr;
+    }
+  }
+  [data-film='s0'] h1 {
+    font-size: clamp(25px, min(3.1vw, calc(5.6 * var(--u))), 50px);
+    text-transform: uppercase;
+    max-width: 21ch;
+  }
+  [data-film='s4'] {
+    inset: 0 0 auto;
+    width: auto;
+    background: none;
+    clip-path: none;
+    transform: none;
+    padding: clamp(100px, calc(19 * var(--u)), 190px) 24px 0;
+    justify-items: center;
+    text-align: center;
+    gap: 26px;
+    transition: none;
+  }
+  [data-film='s4'] h2 {
+    font-size: clamp(28px, min(4vw, calc(7 * var(--u))), 64px);
+    text-transform: uppercase;
+  }
+  [data-film='s4'] div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  @media (max-width: 820px) {
+    .say p {
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    [data-film='s0'] p {
+      display: none;
+    }
+  }
+
+  .road {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0;
+    height: 14%;
+    background: #262c38;
+    transform: translateY(101%);
+    border-top: 6px solid #e8e1d6;
+  }
+  .road::after {
+    content: '';
+    position: absolute;
+    inset: 44% 0 auto;
+    height: 6px;
+    background: linear-gradient(90deg, #fff 90px, transparent 0) var(--x, 0) 0/190px 6px repeat-x;
+  }
+  .track {
+    --s: 20;
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto 14% 0;
+    display: flex;
+    will-change: transform;
+    transform: translateX(110vw);
+  }
+  .pan {
+    position: relative;
+    flex: none;
+    width: max(820px, 72vw);
+    height: 100%;
+    margin-left: calc(-20 * var(--u));
+    padding: clamp(44px, calc(8 * var(--u)), 92px) calc(14 * var(--u)) 0 max(calc(21 * var(--u)), 120px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, calc(2.2 * var(--u)), 22px);
+    align-items: flex-start;
+    --tilt: 10;
+    isolation: isolate;
+  }
+  /*
+   * Fond incliné. Une découpe (`clip-path`) sur le panneau lui-même est parfois ignorée par Chrome après un
+   * saut dans la page : on incline donc un fond. Angle = 2 × `--tilt` pour 86 `--u` de hauteur.
+   */
+  .pan::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(var(--tilt) * var(--u) - 1px) 0 calc(var(--tilt) * var(--u));
+    background: var(--panel);
+    transform: skewX(calc(-1 * atan(var(--tilt) / 43)));
+  }
+  .pan:first-child {
+    margin-left: 0;
+  }
+  .pan h3 {
+    font-size: clamp(26px, min(2.9vw, calc(5.4 * var(--u))), 48px);
+    text-transform: uppercase;
+  }
+  .pan p {
+    max-width: 48ch;
+  }
+  .pan.b {
+    --panel: #1746b0;
+    color: #fff;
+  }
+  .pan.w {
+    --panel: #f4f6fa;
+  }
+  .pan.g {
+    --panel: #f0b420;
+  }
+  .pan.v {
+    --panel: #007a4a;
+    color: #fff;
+  }
+  .pan .art {
+    position: absolute;
+    right: calc(10 * var(--u));
+    bottom: calc(2 * var(--u));
+    width: min(calc(34 * var(--u)), 24vw);
+    height: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    opacity: 0.55;
+    clip-path: none;
+  }
+  .art path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.8s 0.4s ease-out;
+  }
+  .on .art path {
+    stroke-dashoffset: 0;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    align-items: flex-end;
+    width: 100%;
+  }
+  .row > * {
+    flex: 0 1 auto;
+  }
+  .row > .sl {
+    flex: 1 1 200px;
+    max-width: 340px;
+  }
+  .sl label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    gap: 12px;
+  }
+  .off {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+  }
+  .off div {
+    flex: 1;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.38);
+    display: grid;
+    gap: 4px;
+    transition: background 0.3s;
+  }
+  .off .on {
+    background: #fff;
+  }
+  .off b {
+    font-size: clamp(17px, 1.5vw, 23px);
+    font-weight: 800;
+    font-stretch: 115%;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    .track {
+      --s: 9;
+    }
+    .pan {
+      width: max(108vw, 420px);
+      padding: 40px calc(11 * var(--u)) 0 max(calc(11 * var(--u)), 48px);
+      --tilt: 4.5;
+      margin-left: calc(-9 * var(--u));
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .pan p.opt,
+    .pan .art {
+      display: none;
+    }
+    .off {
+      flex-direction: column;
+    }
+    .off div {
+      padding: 8px 14px;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+    }
+    .big {
+      font-size: 38px;
+    }
+    .seg span {
+      padding: 0 12px;
+    }
+  }
+  .lab {
+    display: block;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 36px;
+    align-items: end;
+    width: 100%;
+  }
+  .pan.b .btn {
+    background: #fff;
+    color: var(--ink);
+  }
+  .pan.b .btn:hover {
+    background: var(--gold);
+  }
+  .cta > * {
+    flex: none;
+    max-width: 100%;
+  }
+  .pan .big {
+    font-size: clamp(36px, min(4.5vw, calc(8.2 * var(--u))), 68px);
+  }
+  .cta p {
+    max-width: none;
+  }
+  .cta > * {
+    flex: none;
+    max-width: 100%;
+  }
+  .pan .big {
+    font-size: clamp(36px, min(4.5vw, calc(8.2 * var(--u))), 68px);
+  }
+  @media (max-width: 900px) {
+    .pan {
+      width: max(136vw, 520px);
+    }
+    .pan h3 {
+      font-size: 23px;
+    }
+    .pan .big {
+      font-size: 36px;
+    }
+    .pan .seg span {
+      padding: 0 10px;
+      font-size: 15px;
+    }
+    .pan .row {
+      gap: 8px 24px;
+    }
+    .pan .seg legend {
+      padding-bottom: 3px;
+    }
+    .pan .btn {
+      min-height: 48px;
+    }
+    .cta {
+      gap: 12px;
+    }
+  }
+  .cta p {
+    max-width: none;
+  }
+
+  /* Mouvement réduit ou 3D indisponible : la même page, posée. */
+  &.calm {
+    height: auto;
+  }
+  &.calm > i {
+    position: static;
+    display: block;
+  }
+  &.calm .stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+  }
+  &.calm .load,
+  &.calm .road {
+    display: none;
+  }
+  &.calm .stage canvas {
+    position: relative;
+    height: calc(60 * var(--u));
+  }
+  &.calm .say {
+    position: static;
+    visibility: visible;
+    transform: none;
+    width: min(1240px, 100% - 48px);
+    margin: auto;
+    padding: 44px 0;
+    clip-path: none;
+    order: 1;
+    text-align: start;
+    justify-items: start;
+  }
+  &.calm .say > *,
+  &.calm .pan > * {
+    clip-path: none;
+    transform: none;
+  }
+  &.calm .art path {
+    stroke-dashoffset: 0;
+  }
+  &.calm .track {
+    position: static;
+    transform: none !important;
+    visibility: visible !important;
+    flex-direction: column;
+    order: 2;
+  }
+  &.calm .pan {
+    width: 100%;
+    height: auto;
+    margin: 0 !important;
+    clip-path: none;
+    padding: 56px max(24px, (100% - 1240px)/2);
+  }
+  &.calm .pan::before {
+    inset: 0;
+    transform: none;
+  }
+  &.calm [data-film='s4'] {
+    order: 3;
+  }
+}

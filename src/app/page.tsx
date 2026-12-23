@@ -1,6 +1,7 @@
 import { Container } from '@/components/ui/container';
 import {
   FeaturedServices,
+  HomeFilm,
   HomeHero,
   homeContent as content,
   InfoBanner,
@@ -16,7 +17,7 @@ const FEATURED_COUNT = 3;
 
 /**
  * Accueil du portail (v3, F-020 : présentation des portails d'e-services) : bandeau d'information,
- * grande photo et recherche des services, nouveautés, chiffres clés « à venir », « Votre besoin », puis
+ * animation en 3D (F-022), grande photo et recherche des services, nouveautés, chiffres clés « à venir », « Votre besoin », puis
  * les services à la une. Page statique, sans appel à la gateway.
  */
 export default function HomePage() {
@@ -30,6 +31,7 @@ export default function HomePage() {
   return (
     <>
       <InfoBanner text={banner.text} action={banner.action} closeLabel={banner.close} />
+      <HomeFilm skipTo="#accueil-recherche" />
       <HomeHero content={content.hero} services={services} />
       <Container size="wide" className="pt-8 sm:pt-12">
         <NewsCarousel
