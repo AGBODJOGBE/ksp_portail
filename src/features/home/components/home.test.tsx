@@ -12,8 +12,43 @@ describe('accueil', () => {
   it('affiche la promesse du groupe en titre principal', async () => {
     render(<HomePage />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Vos services du quotidien, réunis par un seul groupe',
+      'Vos maisons, vos lieux, vos colis. On s’en occupe.',
     );
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Vos services du quotidien, réunis par un seul groupe/ }),
+    ).toBeInTheDocument();
+  });
+
+  it('permet de passer l’animation et relie chaque panneau à une page du site', () => {
+    render(<HomePage />);
+    expect(screen.getByRole('link', { name: 'Passer l’animation' })).toHaveAttribute(
+      'href',
+      '#accueil-recherche',
+    );
+    expect(document.getElementById('accueil-recherche')).not.toBeNull();
+    const film = screen.getByRole('region', { name: 'Nos métiers en mouvement' });
+    const hrefs = within(film)
+      .getAllByRole('link')
+      .map((link) => link.getAttribute('href'));
+    expect(new Set(hrefs)).toEqual(
+      new Set([
+        '#accueil-recherche',
+        '#gestion',
+        '/nettoyage#simulateur',
+        '/contact?sujet=gestion-locative',
+        '/livraison',
+        '/contact?sujet=livraison',
+        '/mon-espace',
+      ]),
+    );
+  });
+
+  it('recalcule l’exemple quand on change la fréquence', () => {
+    render(<HomePage />);
+    const film = screen.getByRole('region', { name: 'Nos métiers en mouvement' });
+    expect(film).toHaveTextContent(/200\s000/);
+    fireEvent.click(within(film).getByRole('radio', { name: 'Une fois' }));
+    expect(film).toHaveTextContent(/45\s000/);
   });
 
   it('propose la recherche des services et le mode guidé vers « Votre besoin »', async () => {
